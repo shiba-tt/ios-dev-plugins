@@ -47,7 +47,7 @@ claude plugin update ios-dev@ios-dev-plugins
 
 ## 変更するとき
 
-- 変更を `main` に入れるときは、`plugins/ios-dev/.claude-plugin/plugin.json` の `version` を上げます。バージョンを書くのはこのファイルだけです。上げずに入れると、GitHub から導入した環境には届きません。
+- プラグインの中身（`plugins/ios-dev/` 以下）を変えて `main` に入れるときは、`plugins/ios-dev/.claude-plugin/plugin.json` の `version` を上げます。バージョンを書くのはこのファイルだけです。上げずに入れると、GitHub から導入した環境には届きません。`docs/` や README など、プラグインの外だけを変えるときは上げません。
 - プラグインの説明文は `plugin.json` と `.claude-plugin/marketplace.json` の両方にあります。変えるときは両方をそろえます。
 - 手元のチェックアウトを棚にしている場合は、`version` に関係なくファイルの変更がそのまま読み込まれます。GitHub から導入した場合の動作とは異なります。
 
