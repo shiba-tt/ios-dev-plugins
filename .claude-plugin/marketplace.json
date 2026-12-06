@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ios-dev-plugins",
+  "description": "iOSアプリ開発用マーケットプレース",
+  "owner": {
+    "name": "shiba-tt"
+  },
+  "plugins": [
+    {
+      "name": "ios-dev",
+      "source": "./plugins/ios-dev",
+      "description": "SwiftUI の iOS アプリを作成し、実機での確認まで進めるための手順"
+    }
+  ]
+}
