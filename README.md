@@ -1,10 +1,14 @@
 # ios-dev-plugins
 
-iOSアプリ開発用マーケットプレースです。SwiftUI の iOS アプリを作成し、実機での確認まで進めるための Claude Code プラグイン `ios-dev` を置きます。
+iOSアプリ開発用マーケットプレースです。Claude Code を活用したネイティブ iOS アプリ開発で、開発環境の構築から機能開発、品質保証、リリース、保守までを標準化・自動化する iOS Development Harness として、Claude Code プラグイン `ios-dev` を置きます。
 
 ## 現状
 
-移行中です。`ios-dev` はまだプラグインの枠だけで、Skill を含みません。テンプレートリポジトリ `shiba-tt/ios-app-template` の雛形と初期化の手順を、段階的にこのリポジトリへ移しています。方針と進め方は [ADR 0001](docs/adr/0001-consolidate-into-plugin.md) を参照してください。
+Plugin First の考え方に基づき、ゼロベースで設計しています。`ios-dev` はまだプラグインの枠だけで、Skill を含みません。
+
+- 目的、方針、スコープ：[ビジョンとスコープ](docs/vision.md)
+- 進め方と進み具合：[ロードマップ](docs/roadmap.md)
+- 設計判断の記録：[ADR](docs/adr/README.md)
 
 ## 導入
 
@@ -53,4 +57,6 @@ claude plugin update ios-dev@ios-dev-plugins
 | --- | --- |
 | `.claude-plugin/marketplace.json` | 棚（マーケットプレース）の定義 |
 | `plugins/ios-dev/` | プラグイン `ios-dev` |
+| `docs/vision.md` | 目的、方針、スコープ |
+| `docs/roadmap.md` | 開発の進め方と進み具合 |
 | `docs/adr/` | 設計判断の記録 |
