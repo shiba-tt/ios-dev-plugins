@@ -1,0 +1,9 @@
+{
+  "name": "ios-dev",
+  "version": "0.1.0",
+  "description": "SwiftUI の iOS アプリを作成し、実機での確認まで進めるための手順",
+  "author": {
+    "name": "shiba-tt"
+  },
+  "repository": "https://github.com/shiba-tt/ios-dev-plugins"
+}
