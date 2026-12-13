@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 00 | Marketplace・Plugin の枠組み | 完了 |
 | 01 | 目的・スコープの定義 | 完了 |
-| 02 | 全体アーキテクチャ設計 | 未着手 |
+| 02 | 全体アーキテクチャ設計 | 完了 |
 | 03 | Skill の責務・インターフェース設計 | 未着手 |
 | 04 | セキュリティ・権限設計 | 未着手 |
 | 05 | テスト戦略・CI 設計 | 未着手 |
@@ -27,3 +27,4 @@
 - STEP 00 は、[ADR 0001](adr/0001-consolidate-into-plugin.md) の段階 1 として実施した（[PR #1](https://github.com/shiba-tt/ios-dev-plugins/pull/1)）。
 - ADR 0001 の段階 2〜5 は [ADR 0002](adr/0002-plugin-first-architecture.md) で取りやめ、このロードマップの STEP 02〜14 に置き換えた。
 - STEP 01 の成果は、[ビジョンとスコープ](vision.md)、このロードマップ、ADR 0002 である。
+- STEP 02 の成果は、[アーキテクチャ](architecture.md) と [ADR 0003](adr/0003-plugin-component-architecture.md) である。

@@ -4,3 +4,4 @@
 | --- | --- |
 | [0001 — iOS アプリの作成手順と雛形をプラグインに一本化する](0001-consolidate-into-plugin.md) | Superseded by 0002 |
 | [0002 — Plugin First でゼロベースから設計・開発する](0002-plugin-first-architecture.md) | Accepted |
+| [0003 — プラグインのコンポーネント構成と依存方向を定める](0003-plugin-component-architecture.md) | Accepted |
