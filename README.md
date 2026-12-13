@@ -7,6 +7,7 @@ iOSアプリ開発用マーケットプレースです。Claude Code を活用�
 Plugin First の考え方に基づき、ゼロベースで設計しています。`ios-dev` はまだプラグインの枠だけで、Skill を含みません。
 
 - 目的、方針、スコープ：[ビジョンとスコープ](docs/vision.md)
+- プラグインの構成と責務：[アーキテクチャ](docs/architecture.md)
 - 進め方と進み具合：[ロードマップ](docs/roadmap.md)
 - 設計判断の記録：[ADR](docs/adr/README.md)
 
@@ -58,5 +59,6 @@ claude plugin update ios-dev@ios-dev-plugins
 | `.claude-plugin/marketplace.json` | 棚（マーケットプレース）の定義 |
 | `plugins/ios-dev/` | プラグイン `ios-dev` |
 | `docs/vision.md` | 目的、方針、スコープ |
+| `docs/architecture.md` | プラグインの構成、責務、依存関係 |
 | `docs/roadmap.md` | 開発の進め方と進み具合 |
 | `docs/adr/` | 設計判断の記録 |
