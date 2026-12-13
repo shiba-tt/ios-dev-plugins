@@ -220,11 +220,12 @@ AI の操作を「許可」「確認」「禁止」に分ける。これは方�
 
 | 対象 | 指定 |
 | --- | --- |
-| Script | `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/<name>" *)` のように、使う Script だけを指定する |
-| Reference | `Read` を指定する。変数でパスを絞った指定は効かなかった（実測） |
+| Script | `Bash("${CLAUDE_PLUGIN_ROOT}/scripts/<name>" *)` のように、使う Script だけを指定する。指定するのは、読み取りだけの Script に限る |
+| Reference | `Read` を指定する。Reference を読む Skill だけに書く。変数でパスを絞った指定は効かなかった（実測） |
 
 - `allowed-tools` は、Skill を起動したターンの間だけ有効になる。`ask` と `deny` は、この指定よりも優先される。
 - [確認](#確認) と [禁止](#禁止) に当たる操作を、`allowed-tools` に書かない。
+- Script の実行の許可は、その中で行う副作用の承認ではない。ファイルの生成、環境の変更、外部への送信やダウンロードを行う Script は、読み取りだけの Script とファイルを分け、`allowed-tools` に書かない。引数で読み取りと変更を切り替えない（[副作用による分離](testing.md#副作用による分離)）。
 - `Read` を指定すると、そのターンの間はどのファイルの読み取りにも確認が出ない。機密のファイルは `deny` で守る。
 
 ## 公式機能との整合
@@ -359,10 +360,12 @@ Rules の形式は変えない。担保の方法を示すメタデータや、�
 ### GitHub Actions
 
 - `GITHUB_TOKEN` は読み取りを既定とし、必要な権限だけをジョブごとに加える。Actions による PR の作成と承認を許可しない。
-- 外部の Action は、完全な commit SHA で固定する。
+- 外部の Action は、完全な commit SHA で固定する。GitHub が推奨する依存関係のロックファイルへの移行は、あとで検討する（[未確定事項](testing.md#未確定事項)）。
 - fork からの PR は `pull_request` で検査する。`pull_request_target` と `workflow_run` で、PR のコードを checkout して実行しない。
 - 署名と配布の Secrets は、PR の検査に使うワークフローから分ける。
 - Public リポジトリで self-hosted runner を使わない。
+
+このリポジトリの CI への適用は [CI のセキュリティ](testing.md#ci-のセキュリティ) に示す。
 
 ## 機密情報
 
@@ -449,9 +452,8 @@ Rules の形式は変えない。担保の方法を示すメタデータや、�
 
 | 事項 | STEP |
 | --- | --- |
-| CI と検証用の Script で検査する項目 | 05 |
 | `/ship` と `/steward` の実際の動作と、2.1.346 以降で `skillOverrides` により無効にできるか | 06 |
-| GitHub から導入した環境での、Reference の読み取りと Script の実行 | 06 |
+| GitHub から導入した環境での、Reference の読み取りと Script の実行。`Read` 全体より狭い権限で足りるか | 06 |
 | 対話画面での確認の表示と、Superpowers を併用したときの承認の動作 | 07 |
 | 新しいリポジトリへの初回の push を、AI に許すかどうかとその方法 | 08、10 |
 | アプリの `.claude/settings.json` に置く権限ルールの一覧と、既存の設定への加え方 | 08 |

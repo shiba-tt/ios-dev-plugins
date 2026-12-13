@@ -34,7 +34,7 @@
 - 診断、生成、差分の計算のような定型処理は Script に置く。Skill は、結果の解釈、利用者への確認、完了の判断を受け持つ。
 - 最初に [適用範囲](architecture.md#適用範囲) を確認する。
 - 何かを変更する前に、内容を示して [承認](security.md#承認) を得る。Skill を起動したことを、操作の承認とはみなさない。
-- `allowed-tools` には、使う Script と `Read` だけを書く。確認や禁止の対象とする操作は書かない（[Script と Reference の権限](security.md#script-と-reference-の権限)）。
+- `allowed-tools` には、使う Script のうち読み取りだけのものを書く。`Read` は、Reference を読む Skill だけに書く。確認や禁止の対象とする操作は書かない（[Script と Reference の権限](security.md#script-と-reference-の権限)）。
 - 公式機能を呼び出すだけの Skill は作らない。
 
 ### `setup-environment`
@@ -102,6 +102,7 @@ Rules の配置は [Rules](rules.md) に従う。起動と検証の手順を `/r
 | [`/plan`](https://code.claude.com/docs/en/commands#all-commands) | 実装前の計画 | — | 依頼 → 計画 | — | 承認するまで編集しない |
 | [`/init`](https://code.claude.com/docs/en/commands#all-commands) | `CLAUDE.md` の作成 | — | リポジトリ → `CLAUDE.md` | 環境変数 | ファイルを作る |
 | [`/eval-builder`](https://code.claude.com/docs/en/eval-builder) | 過去の不具合を使った `/code-review` の評価 | 2.1.346 以降、サブスクリプション。ベータ | 過去の PR → 検出率 | 評価に使う事例 | 使用量が大きい |
+| [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) | プラグインの Skill が指示どおりに動くかの評価 | 2.1.269 以降 | 評価ケース → 判定の結果（JSON、HTML） | 評価ケース、判定の方法 | 使用量を消費する。サブスクリプションでは、既定で報告を claude.ai に送る |
 
 | 機能 | 判断 | 理由と、`ios-dev` が補う範囲 |
 | --- | --- | --- |
@@ -113,6 +114,7 @@ Rules の配置は [Rules](rules.md) に従う。起動と検証の手順を `/r
 | `/simplify` | 任意 | コードを編集するため、完了条件には含めない |
 | `/init` | 任意 | 既存のアプリに `CLAUDE.md` がない場合に使える |
 | `/ship`、`/steward` | 標準にしない | 承認の単位を通らずに push まで進む。利用者が自分で起動することは妨げない。無効にする方法は [公式機能との整合](security.md#公式機能との整合) に示す |
+| `claude plugin eval` | 採用 | STEP 07 から手動で使う。Rules とレビューは評価できない。使い方は [Evals](testing.md#evals) に示す |
 | `/eval-builder` | 後続 | 評価に使う不具合の事例がたまってから検討する |
 
 PR を自動でレビューする [Code Review](https://code.claude.com/docs/en/code-review) は、Team と Enterprise のプランに限られるため対象外とする。
@@ -129,6 +131,7 @@ PR を自動でレビューする [Code Review](https://code.claude.com/docs/en/
 | `feature-dev` | Anthropic | 段階的な機能開発 | 任意。Superpowers と役割が重なる |
 | `security-guidance` | Anthropic | 編集、応答の終了、commit のたびに行うセキュリティの検査 | 任意。問題を伝えるだけで操作は止めず、Web の脆弱性が中心。常に動き、使用量が増える |
 | `commit-commands` | Anthropic | commit、push、PR の作成 | 標準にしない。一括で進む手順が承認の方針と合わない |
+| `skill-creator` | Anthropic | Skill の作成と改善 | 任意。評価ケースの形式が `claude plugin eval` と異なるため、評価の正にはしない |
 | `code-review`、`pr-review-toolkit` | Anthropic | PR のレビュー | 採用しない。標準の `/code-review` と重なる |
 
 ## 追加と廃止の基準

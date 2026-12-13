@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-プラグイン `ios-dev` の全体構成、コンポーネントの責務、依存関係、アプリリポジトリとの境界を定める。目的と基本方針は [ビジョンとスコープ](vision.md) を正とし、このドキュメントはその方針を構成に落とし込む。Rules の管理方法は [Rules](rules.md)、独自 Skill の範囲は [Skill カタログ](skills.md)、操作の権限と承認は [セキュリティと権限](security.md) に記載する。判断の背景と代替案は [ADR 0003](adr/0003-plugin-component-architecture.md)、[ADR 0004](adr/0004-official-first-and-rules-driven.md)、[ADR 0005](adr/0005-security-and-permission-model.md) に記録する。
+プラグイン `ios-dev` の全体構成、コンポーネントの責務、依存関係、アプリリポジトリとの境界を定める。目的と基本方針は [ビジョンとスコープ](vision.md) を正とし、このドキュメントはその方針を構成に落とし込む。Rules の管理方法は [Rules](rules.md)、独自 Skill の範囲は [Skill カタログ](skills.md)、操作の権限と承認は [セキュリティと権限](security.md)、テストと CI は [テスト戦略と CI](testing.md) に記載する。判断の背景と代替案は [ADR 0003](adr/0003-plugin-component-architecture.md)、[ADR 0004](adr/0004-official-first-and-rules-driven.md)、[ADR 0005](adr/0005-security-and-permission-model.md)、[ADR 0006](adr/0006-testing-and-ci-strategy.md) に記録する。
 
 このドキュメントは配置と責務の指針である。現在あるのはプラグインのマニフェストだけで、各コンポーネントは必要になった STEP で追加する。空のディレクトリは先に作らない。
 
@@ -118,7 +118,8 @@ ios-dev-plugins/
 │       │   └── hooks.json
 │       ├── scripts/
 │       ├── references/
-│       └── templates/        暫定
+│       ├── templates/        暫定
+│       └── evals/            公式の評価ケース
 ├── tests/
 ├── docs/
 │   ├── vision.md
@@ -126,6 +127,7 @@ ios-dev-plugins/
 │   ├── rules.md
 │   ├── skills.md
 │   ├── security.md
+│   ├── testing.md
 │   ├── roadmap.md
 │   └── adr/
 ├── README.md
@@ -139,6 +141,7 @@ ios-dev-plugins/
 | --- | --- | --- |
 | Claude Code が自動で認識する | `.claude-plugin/plugin.json`、`skills/`、`agents/`、`hooks/hooks.json` | 既定の場所に置き、`plugin.json` にパスを書かない |
 | このプラグイン独自の補助 | `rules/`、`scripts/`、`references/`、`templates/`、`skills/<skill-name>/references/` | 自動では読み込まれない。`rules/` は、アプリにコピーして初めて公式機能に読み込まれる。ほかは Skill、Agent、Hook から明示的に参照する |
+| 公式の評価コマンドだけが使う | `evals/` | `claude plugin eval` の仕様により、プラグインの中に置く。配布物に含まれるが、通常のセッションでは読み込まれない |
 | 配布されない | `plugins/ios-dev/` の外側（`tests/`、`docs/` など） | 導入先には届かない。プラグインの中から参照しない |
 
 ### 配置のルール
@@ -176,7 +179,7 @@ GitHub から導入した環境では、プラグインは版ごとのキャッ�
 - Reference と Rules にはプラグインのパスを書かない。Reference の中では変数が展開されず、Rules はアプリにコピーされる。
 - 絶対パスやキャッシュの場所を直接書かない。
 - プラグインの配布物には実行時に書き込まない。更新のたびに場所が変わり、内容も失われる。
-- Script の実行と Reference の読み取りの許可は、Skill の `allowed-tools` で与える（[Script と Reference の権限](security.md#script-と-reference-の権限)）。
+- 読み取りだけの Script の実行と、Reference の読み取りの許可は、Skill の `allowed-tools` で与える。変更を伴う Script には与えない（[Script と Reference の権限](security.md#script-と-reference-の権限)）。
 
 ## アプリリポジトリとの責任境界
 
@@ -265,7 +268,7 @@ GitHub から導入した環境では、プラグインは版ごとのキャッ�
 | プラグインの CI | マニフェスト、Script など、プラグイン自身 | このリポジトリ |
 | アプリの CI | アプリのビルド、テスト、品質検証 | 各アプリリポジトリ |
 
-テスト戦略は STEP 05 で決める。プラグインの eval を採用する場合、Claude Code の仕様により置き場所は `plugins/ios-dev/` の中に限られ、`tests/` には置けない。
+検証の内容、CI の構成、テスト資産の配置は [テスト戦略と CI](testing.md) に従う。どちらの CI も、Claude Code の判断に依存しない検証だけを必須とする。
 
 ## 未確定事項
 
@@ -276,10 +279,9 @@ GitHub から導入した環境では、プラグインは版ごとのキャッ�
 | アプリ情報を受け渡す形式と、取得の手順 | 06 |
 | 適用範囲の判定方式。リポジトリの一部だけが iOS アプリの場合や、worktree で作業する場合を含む | 06 |
 | Mandatory の具体的なルール。AI の操作と承認は [セキュリティと権限](security.md) で定めた | 10 |
-| テスト戦略、`tests/` の構成、eval を採用するかどうか | 05 |
 | Script の言語、入出力の形式、失敗時の表し方 | 06 |
-| 対応する Claude Code の最低バージョン。`/code-review` が `REVIEW.md` に従う 2.1.333 以降を候補とする | 06 |
+| 対応する Claude Code の最低バージョン。`/code-review` が `REVIEW.md` に従う 2.1.333 以降を候補とし、`plugin.json` の `engines` で宣言することを検討する | 06 |
 | アプリの生成方式と、`templates/` の名前・構成 | 08 |
 | 生成用の資産に含まれる `CLAUDE.md`、`.claude/`、`REVIEW.md` が、このリポジトリの開発中やレビュー時に読み込まれることへの対処 | 08 |
 | 採用する MCP と外部ツール | 必要になった STEP |
-| LICENSE の種類と、CHANGELOG の運用 | 未定 |
+| LICENSE の種類と、CHANGELOG の運用 | 06 |

@@ -11,6 +11,7 @@ Plugin First の考え方に基づき、ゼロベースで設計しています�
 - 開発規約の管理方法：[Rules](docs/rules.md)
 - 独自 Skill と公式機能の分担：[Skill カタログ](docs/skills.md)
 - AI に任せる操作と承認の方針：[セキュリティと権限](docs/security.md)
+- 検証の方針と CI：[テスト戦略と CI](docs/testing.md)
 - 進め方と進み具合：[ロードマップ](docs/roadmap.md)
 - 設計判断の記録：[ADR](docs/adr/README.md)
 
@@ -66,5 +67,6 @@ claude plugin update ios-dev@ios-dev-plugins
 | `docs/rules.md` | Rules の形式、配置、更新方法 |
 | `docs/skills.md` | 独自 Skill の一覧と、公式機能との分担 |
 | `docs/security.md` | 操作の権限、承認、保護の方針 |
+| `docs/testing.md` | テスト、評価、CI、品質基準の方針 |
 | `docs/roadmap.md` | 開発の進め方と進み具合 |
 | `docs/adr/` | 設計判断の記録 |
