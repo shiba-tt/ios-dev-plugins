@@ -4,10 +4,12 @@ iOSアプリ開発用マーケットプレースです。Claude Code を活用�
 
 ## 現状
 
-Plugin First の考え方に基づき、ゼロベースで設計しています。`ios-dev` はまだプラグインの枠だけで、Skill を含みません。
+Plugin First の考え方に基づき、ゼロベースで設計しています。Claude Code の公式機能を優先し、足りない部分だけを独自に補います。`ios-dev` はまだプラグインの枠だけで、Skill も Rules も含みません。
 
 - 目的、方針、スコープ：[ビジョンとスコープ](docs/vision.md)
 - プラグインの構成と責務：[アーキテクチャ](docs/architecture.md)
+- 開発規約の管理方法：[Rules](docs/rules.md)
+- 独自 Skill と公式機能の分担：[Skill カタログ](docs/skills.md)
 - 進め方と進み具合：[ロードマップ](docs/roadmap.md)
 - 設計判断の記録：[ADR](docs/adr/README.md)
 
@@ -60,5 +62,7 @@ claude plugin update ios-dev@ios-dev-plugins
 | `plugins/ios-dev/` | プラグイン `ios-dev` |
 | `docs/vision.md` | 目的、方針、スコープ |
 | `docs/architecture.md` | プラグインの構成、責務、依存関係 |
+| `docs/rules.md` | Rules の形式、配置、更新方法 |
+| `docs/skills.md` | 独自 Skill の一覧と、公式機能との分担 |
 | `docs/roadmap.md` | 開発の進め方と進み具合 |
 | `docs/adr/` | 設計判断の記録 |
